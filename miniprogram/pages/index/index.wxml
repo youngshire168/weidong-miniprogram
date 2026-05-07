@@ -1,0 +1,114 @@
+<!-- 微动文化 - 首页 -->
+<!-- pages/index/index.wxml -->
+<view class="container">
+  <!-- 星团效果层 -->
+  <view class="star-cluster star-cluster-1"></view>
+  <view class="star-cluster star-cluster-2"></view>
+  <view class="star-cluster star-cluster-3"></view>
+  <view class="star-cluster star-cluster-4"></view>
+  <view class="star-cluster star-cluster-5"></view>
+
+  <!-- Logo区域 -->
+  <view class="header-section">
+    <view class="logo-wrapper">
+      <image 
+        wx:if="{{logoUrl}}" 
+        class="logo-img" 
+        src="{{logoUrl}}" 
+        mode="aspectFit"
+        binderror="onLogoError"
+      />
+      <view wx:else class="logo-placeholder">
+        <text class="logo-text">微动文化</text>
+      </view>
+    </view>
+    <view class="slogan-wrapper">
+      <view class="slogan-line"></view>
+      <view class="slogan-text-wrap">
+        <text class="slogan-text">{{displaySlogan}}</text>
+        <text class="slogan-cursor" wx:if="{{sloganTyping}}">|</text>
+      </view>
+      <view class="slogan-line"></view>
+    </view>
+  </view>
+
+  <!-- 业务分类区域 -->
+  <view class="category-section">
+    <!-- 加载状态 -->
+    <view wx:if="{{loading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中</text>
+    </view>
+    
+    <!-- 分类列表 -->
+    <view wx:else class="category-list">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="_id"
+        class="category-item"
+        bindtap="onCategoryTap"
+        data-id="{{item._id}}"
+        data-name="{{item.name}}"
+      >
+        <!-- 卡片角落装饰 -->
+        <view class="card-corner card-corner-tl"></view>
+        <view class="card-corner card-corner-tr"></view>
+        <view class="card-corner card-corner-bl"></view>
+        <view class="card-corner card-corner-br"></view>
+        
+        <!-- 扫光元素 -->
+        <view class="card-shine"></view>
+
+        <view class="item-left">
+          <image 
+            class="category-icon" 
+            src="{{item.iconUrl}}" 
+            mode="aspectFit"
+            binderror="onIconError"
+            data-index="{{index}}"
+          />
+          <text class="item-name">{{item.name}}</text>
+        </view>
+        <!-- 电路右侧线条 -->
+        <view class="circuit-right"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 页脚 -->
+  <view class="footer">
+    <view class="footer-content">
+      <view class="footer-item" bindtap="onCallPhone">
+        <text class="footer-icon">📞</text>
+        <text class="footer-text">电话咨询</text>
+      </view>
+      <view class="footer-sep"></view>
+      <view class="footer-item" bindtap="onNavigate">
+        <text class="footer-icon">📍</text>
+        <text class="footer-text">开始导航</text>
+      </view>
+    </view>
+    <text class="footer-brand">© 2024 微动文化</text>
+  </view>
+
+  <!-- HUD 全息边角框 -->
+  <view class="hud-corner hud-tl"></view>
+  <view class="hud-corner hud-tr"></view>
+  <view class="hud-corner hud-bl"></view>
+  <view class="hud-corner hud-br"></view>
+
+  <!-- 底部数据流粒子 -->
+  <view class="particle p1"></view>
+  <view class="particle p2"></view>
+  <view class="particle p3"></view>
+  <view class="particle p4"></view>
+  <view class="particle p5"></view>
+  <view class="particle p6"></view>
+  <view class="particle p7"></view>
+  <view class="particle p8"></view>
+
+  <!-- 背景音乐控制按钮 -->
+  <view wx:if="{{bgMusicUrl}}" class="music-control" bindtap="toggleMusic">
+    <text class="music-icon">{{isPlaying ? '🎵' : '🔇'}}</text>
+  </view>
+</view>

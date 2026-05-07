@@ -1,0 +1,114 @@
+<!--
+  微动文化 - 业务详情页
+  pages/service/detail.wxml
+  科技感中国红风格
+-->
+<view class="container">
+  <!-- 星团装饰层 -->
+  <view class="star-cluster star-cluster-1"></view>
+  <view class="star-cluster star-cluster-2"></view>
+  <view class="star-cluster star-cluster-3"></view>
+  <view class="star-cluster star-cluster-4"></view>
+  <view class="star-cluster star-cluster-5"></view>
+  
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中</text>
+  </view>
+
+  <!-- 详情内容 -->
+  <block wx:else>
+    <!-- 页面标题 -->
+    <view class="page-header">
+      <text class="page-title">{{title}}</text>
+      <view class="header-line"></view>
+    </view>
+
+    <!-- 视频区域 -->
+    <view wx:if="{{detail.videoUrl}}" class="video-section">
+      <video 
+        src="{{detail.videoUrl}}" 
+        controls 
+        show-center-play-btn
+        show-play-btn
+        bindlongpress="onVideoLongPress"
+      ></video>
+      <view class="video-tip">长按视频可下载到本地</view>
+    </view>
+
+    <!-- 图片展示区域 -->
+    <view wx:if="{{detail.images && detail.images.length > 0}}" class="image-section">
+      <!-- 宫格模式 - 根据图片数量自动选择列数 -->
+      <view class="image-grid image-grid-{{gridCols}}">
+        <view 
+          wx:for="{{detail.images}}" 
+          wx:key="index"
+          class="grid-item"
+          bindtap="onPreviewImage"
+          data-index="{{index}}"
+        >
+          <image src="{{item}}" mode="aspectFill"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务说明 -->
+    <view wx:if="{{detail.description}}" class="info-section">
+      <view class="section-header">
+        <view class="header-line"></view>
+        <text class="section-title">服务说明</text>
+      </view>
+      <view class="section-box">
+        <text>{{detail.description}}</text>
+      </view>
+    </view>
+
+    <!-- 配套服务及设备 -->
+    <view wx:if="{{detail.props && detail.props.length > 0}}" class="info-section">
+      <view class="section-header">
+        <view class="header-line"></view>
+        <text class="section-title">配套服务及设备</text>
+      </view>
+      <view class="props-list">
+        <view wx:for="{{detail.props}}" wx:key="index" class="prop-item">
+          <view class="prop-icon">
+            <text>{{index + 1}}</text>
+          </view>
+          <view class="prop-info">
+            <text class="prop-name">{{item.name}}</text>
+            <text class="prop-desc" wx:if="{{item.description}}">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 体验流程 -->
+    <view wx:if="{{detail.flowSteps && detail.flowSteps.length > 0}}" class="info-section">
+      <view class="section-header">
+        <view class="header-line"></view>
+        <text class="section-title">体验流程</text>
+      </view>
+      <view class="flow-list">
+        <view wx:for="{{detail.flowSteps}}" wx:key="index" class="flow-item">
+          <view class="flow-num">{{index + 1}}</view>
+          <view class="flow-content">
+            <text class="flow-title">{{item.title}}</text>
+            <text class="flow-desc" wx:if="{{item.desc || item.description}}">{{item.desc || item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全区 -->
+    <view class="bottom-spacer"></view>
+  </block>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-bar" wx:if="{{!loading && detail}}">
+    <view class="action-btn primary" bindtap="onCallPhone">
+      <text class="btn-icon">📞</text>
+      <text class="btn-text">电话咨询</text>
+    </view>
+  </view>
+</view>

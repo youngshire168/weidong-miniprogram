@@ -1,0 +1,584 @@
+/**
+ * 微动文化 - 业务详情页样式
+ * pages/service/detail.wxss
+ * 科幻科技风 - 深蓝背景 + 霓虹青蓝边框
+ */
+
+/* 主容器 */
+.container {
+  min-height: 100vh;
+  background: #102A4C;
+  padding-bottom: 160rpx;
+  position: relative;
+}
+
+/* 星空背景装饰 */
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* 大型亮星 */
+    radial-gradient(8px 8px at 100px 150px, rgba(0, 212, 255, 1), transparent),
+    radial-gradient(7px 7px at 450px 80px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(8px 8px at 650px 280px, rgba(0, 212, 255, 0.95), transparent),
+    radial-gradient(6px 6px at 300px 400px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(7px 7px at 550px 500px, rgba(0, 212, 255, 1), transparent),
+    radial-gradient(8px 8px at 80px 600px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(7px 7px at 720px 180px, rgba(0, 212, 255, 1), transparent),
+    /* 中型亮星 */
+    radial-gradient(5px 5px at 60px 250px, rgba(0, 212, 255, 0.95), transparent),
+    radial-gradient(5px 5px at 200px 100px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(5px 5px at 380px 200px, rgba(0, 212, 255, 0.9), transparent),
+    radial-gradient(5px 5px at 580px 150px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(5px 5px at 720px 400px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(5px 5px at 180px 520px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(5px 5px at 450px 480px, rgba(0, 212, 255, 0.95), transparent),
+    radial-gradient(5px 5px at 620px 580px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(5px 5px at 350px 580px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(5px 5px at 750px 300px, rgba(0, 212, 255, 1), transparent),
+    radial-gradient(5px 5px at 50px 450px, rgba(255, 255, 255, 0.9), transparent),
+    /* 小型星点 */
+    radial-gradient(3px 3px at 120px 380px, rgba(0, 212, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 250px 180px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(3px 3px at 320px 300px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(3px 3px at 500px 300px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(3px 3px at 600px 420px, rgba(0, 212, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 680px 200px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(3px 3px at 80px 580px, rgba(0, 212, 255, 0.7), transparent),
+    radial-gradient(3px 3px at 280px 520px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(3px 3px at 420px 420px, rgba(0, 212, 255, 0.75), transparent),
+    radial-gradient(3px 3px at 680px 550px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(3px 3px at 400px 650px, rgba(0, 212, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 150px 380px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(3px 3px at 580px 100px, rgba(0, 212, 255, 0.7), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 星云背景层 */
+.container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* 星云区域1 - 左上角紫色星云 */
+    radial-gradient(ellipse 320px 260px at 80px 150px, rgba(120, 80, 200, 0.15), transparent),
+    radial-gradient(ellipse 220px 180px at 110px 190px, rgba(80, 120, 200, 0.12), transparent),
+    /* 星云区域2 - 右上角蓝色星云 */
+    radial-gradient(ellipse 400px 320px at 700px 120px, rgba(0, 150, 200, 0.18), transparent),
+    radial-gradient(ellipse 300px 240px at 680px 160px, rgba(0, 180, 220, 0.12), transparent),
+    /* 星云区域3 - 中央青蓝色星云 */
+    radial-gradient(ellipse 500px 420px at 400px 400px, rgba(0, 180, 200, 0.12), transparent),
+    radial-gradient(ellipse 350px 280px at 380px 420px, rgba(0, 200, 220, 0.1), transparent),
+    /* 星云区域4 - 右下角紫色星云 */
+    radial-gradient(ellipse 350px 300px at 650px 620px, rgba(100, 80, 180, 0.15), transparent),
+    radial-gradient(ellipse 250px 220px at 620px 580px, rgba(120, 100, 200, 0.1), transparent),
+    /* 星云区域5 - 左下角青色星云 */
+    radial-gradient(ellipse 320px 280px at 120px 700px, rgba(0, 160, 180, 0.13), transparent),
+    /* 星云区域6 - 顶部中央星云 */
+    radial-gradient(ellipse 400px 250px, rgba(0, 140, 180, 0.14), transparent),
+    /* 中央光晕 */
+    radial-gradient(circle at 50% 50%, rgba(0, 160, 200, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 星团样式 */
+.star-cluster {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star-cluster-1 {
+  top: 120px;
+  left: 50px;
+  width: 80px;
+  height: 80px;
+  background: 
+    radial-gradient(4px 4px at 20px 15px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(3px 3px at 35px 25px, rgba(0, 212, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 15px 40px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 45px 35px, rgba(0, 212, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 25px 55px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(3px 3px at 50px 50px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 60px 20px, rgba(255, 255, 255, 0.9), transparent);
+}
+
+.star-cluster-2 {
+  top: 200px;
+  right: 60px;
+  width: 90px;
+  height: 70px;
+  background: 
+    radial-gradient(4px 4px at 25px 20px, rgba(0, 212, 255, 1), transparent),
+    radial-gradient(3px 3px at 50px 15px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 70px 35px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 40px 45px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 15px 50px, rgba(0, 212, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 60px 55px, rgba(255, 255, 255, 0.85), transparent);
+}
+
+.star-cluster-3 {
+  top: 450px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 60px;
+  background: 
+    radial-gradient(5px 5px at 30px 20px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(4px 4px at 50px 15px, rgba(0, 212, 255, 0.95), transparent),
+    radial-gradient(3px 3px at 70px 25px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 40px 40px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 60px 45px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(4px 4px at 20px 35px, rgba(0, 212, 255, 0.9), transparent);
+}
+
+.star-cluster-4 {
+  bottom: 300px;
+  right: 70px;
+  width: 85px;
+  height: 75px;
+  background: 
+    radial-gradient(4px 4px at 30px 25px, rgba(0, 212, 255, 1), transparent),
+    radial-gradient(3px 3px at 55px 20px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 20px 50px, rgba(0, 212, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 50px 45px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 70px 55px, rgba(0, 212, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 35px 65px, rgba(255, 255, 255, 0.75), transparent);
+}
+
+.star-cluster-5 {
+  bottom: 220px;
+  left: 80px;
+  width: 70px;
+  height: 70px;
+  background: 
+    radial-gradient(4px 4px at 25px 20px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(3px 3px at 45px 30px, rgba(0, 212, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 15px 45px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(2px 2px at 55px 50px, rgba(0, 212, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 35px 55px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2px 2px at 50px 15px, rgba(0, 212, 255, 0.75), transparent);
+}
+
+/* ==================== 页面标题 ==================== */
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44rpx 32rpx 28rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.page-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #00D4FF;
+  text-align: center;
+  letter-spacing: 6rpx;
+  margin-bottom: 18rpx;
+  text-shadow: 0 0 20rpx rgba(0, 212, 255, 0.8);
+}
+
+.header-line {
+  width: 80rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+  position: relative;
+}
+
+.header-line::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8rpx;
+  height: 8rpx;
+  background: #00D4FF;
+  border-radius: 50%;
+  box-shadow: 0 0 12rpx #00D4FF;
+}
+
+/* ==================== 视频区域 ==================== */
+
+.video-section {
+  margin: 0 32rpx 30rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  background: rgba(0, 40, 80, 0.4);
+  border: 1rpx solid rgba(0, 212, 255, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.video-section video {
+  width: 100%;
+  height: 420rpx;
+}
+
+.video-tip {
+  text-align: center;
+  padding: 12rpx;
+  font-size: 24rpx;
+  color: rgba(0, 212, 255, 0.7);
+  background: rgba(0, 20, 40, 0.3);
+}
+
+/* ==================== 图片展示区域 ==================== */
+
+.image-section {
+  padding: 0 32rpx 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+/* 宫格容器基础样式 */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: rgba(0, 40, 80, 0.4);
+  border-radius: 12rpx;
+  padding: 12rpx;
+  border: 1rpx solid rgba(0, 212, 255, 0.35);
+}
+
+/* 两列布局（2/4/6张图片） */
+.image-grid-2 .grid-item {
+  width: 50%;
+  padding-bottom: 50%;
+  position: relative;
+  border-radius: 10rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 10rpx rgba(0, 212, 255, 0.15);
+  box-sizing: border-box;
+}
+
+.image-grid-2 .grid-item:nth-child(2n + 1) {
+  padding-right: 6rpx;
+}
+
+.image-grid-2 .grid-item:nth-child(2n) {
+  padding-left: 6rpx;
+}
+
+.image-grid-2 .grid-item:nth-child(-n + 2) {
+  margin-bottom: 12rpx;
+}
+
+/* 三列布局（9张图片） */
+.image-grid-3 .grid-item {
+  width: 33.33%;
+  padding-bottom: 33.33%;
+  position: relative;
+  border-radius: 10rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 10rpx rgba(0, 212, 255, 0.15);
+  box-sizing: border-box;
+}
+
+.image-grid-3 .grid-item:nth-child(3n + 1) {
+  padding-right: 6rpx;
+}
+
+.image-grid-3 .grid-item:nth-child(3n + 2) {
+  padding-left: 3rpx;
+  padding-right: 3rpx;
+}
+
+.image-grid-3 .grid-item:nth-child(3n) {
+  padding-left: 6rpx;
+}
+
+.image-grid-3 .grid-item:nth-child(-n + 6) {
+  margin-bottom: 12rpx;
+}
+
+/* 正方形图片 */
+.grid-item image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 图片点击动效 */
+.grid-item:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+/* ==================== 信息区域 ==================== */
+
+.info-section {
+  padding: 0 32rpx 30rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.section-header .header-line {
+  width: 60rpx;
+  height: 2rpx;
+  background: linear-gradient(90deg, #00D4FF, transparent);
+  margin: 0;
+  margin-right: 16rpx;
+}
+
+.section-header .header-line::after {
+  display: none;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #00D4FF;
+  letter-spacing: 4rpx;
+  text-shadow: 0 0 10rpx rgba(0, 212, 255, 0.5);
+}
+
+.section-box {
+  padding: 28rpx;
+  background: rgba(0, 40, 80, 0.4);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(0, 212, 255, 0.35);
+}
+
+.section-box text {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.8;
+}
+
+/* ==================== 道具说明 ==================== */
+
+.props-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.prop-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  background: rgba(0, 40, 80, 0.4);
+  border-radius: 12rpx;
+  border: 1rpx solid rgba(0, 212, 255, 0.35);
+}
+
+.prop-icon {
+  width: 56rpx;
+  height: 56rpx;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1rpx solid rgba(0, 212, 255, 0.5);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.prop-icon text {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #00D4FF;
+}
+
+.prop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prop-name {
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-bottom: 6rpx;
+}
+
+.prop-desc {
+  font-size: 24rpx;
+  color: rgba(0, 212, 255, 0.7);
+}
+
+/* ==================== 体验流程 ==================== */
+
+.flow-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.flow-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.flow-item:not(:last-child) .flow-content {
+  border-left: 2rpx solid rgba(0, 212, 255, 0.4);
+  margin-left: 26rpx;
+  padding-left: 26rpx;
+}
+
+.flow-num {
+  width: 56rpx;
+  height: 56rpx;
+  background: rgba(0, 212, 255, 0.15);
+  border: 1rpx solid rgba(0, 212, 255, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #00D4FF;
+  flex-shrink: 0;
+  margin-right: 20rpx;
+  box-shadow: 0 0 15rpx rgba(0, 212, 255, 0.3);
+}
+
+.flow-content {
+  flex: 1;
+  padding-bottom: 30rpx;
+}
+
+.flow-title {
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.flow-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  display: block;
+  line-height: 1.6;
+}
+
+/* ==================== 底部安全区 ==================== */
+
+.bottom-spacer {
+  height: 140rpx;
+}
+
+/* ==================== 底部操作按钮 ==================== */
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 20rpx;
+  background: rgba(10, 22, 40, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid rgba(0, 212, 255, 0.4);
+  z-index: 10;
+}
+
+.bottom-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200rpx;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26rpx;
+  background: rgba(0, 40, 80, 0.5);
+  border: 1rpx solid rgba(0, 212, 255, 0.4);
+  border-radius: 10rpx;
+}
+
+.action-btn.primary {
+  background: rgba(0, 212, 255, 0.15);
+  border-color: #00D4FF;
+  box-shadow: 0 0 20rpx rgba(0, 212, 255, 0.2);
+}
+
+.btn-icon {
+  font-size: 34rpx;
+  margin-right: 10rpx;
+  filter: brightness(0) invert(1) sepia(0) saturate(0);
+  text-shadow: 0 0 10rpx rgba(0, 212, 255, 0.8);
+}
+
+.action-btn.primary .btn-icon {
+  filter: brightness(0) invert(1) sepia(0) saturate(0);
+}
+
+.btn-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #00D4FF;
+  letter-spacing: 2rpx;
+}
+
+.action-btn.primary .btn-text {
+  color: #FFFFFF;
+}
+
+/* ==================== 加载状态 ==================== */
+
+.loading-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 3rpx solid rgba(0, 212, 255, 0.2);
+  border-top-color: #00D4FF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+  box-shadow: 0 0 20rpx rgba(0, 212, 255, 0.4);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: rgba(0, 212, 255, 0.8);
+  letter-spacing: 4rpx;
+}

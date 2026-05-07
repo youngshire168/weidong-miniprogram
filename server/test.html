@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微动文化 - 服务器测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #C9393B;
+            text-align: center;
+        }
+        .test-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #C9393B;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .test-button:hover {
+            background: #A32D2E;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            display: none;
+        }
+        .error {
+            background: #ffebee;
+        }
+        .success {
+            background: #e8f5e9;
+        }
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .status {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 微动文化服务器测试</h1>
+
+        <div class="info">
+            <strong>服务器地址：</strong> http://192.168.0.103:3000<br>
+            <strong>当前时间：</strong> <span id="currentTime"></span>
+        </div>
+
+        <button class="test-button" onclick="testAPI('/api/categories')">📊 测试分类数据</button>
+        <button class="test-button" onclick="testAPI('/api/contact')">📞 测试联系信息</button>
+        <button class="test-button" onclick="testAPI('/api/themes/active')">🎨 测试主题数据</button>
+
+        <div id="result" class="result"></div>
+
+        <div style="margin-top: 30px;">
+            <h3>📱 如果测试成功：</h3>
+            <ol>
+                <li>请使用微信开发者工具的「预览」功能（不是「真机调试」）</li>
+                <li>在微信开发者工具中勾选「不校验合法域名」</li>
+                <li>扫码在手机上测试</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        // 显示当前时间
+        function updateTime() {
+            document.getElementById('currentTime').textContent = new Date().toLocaleString('zh-CN');
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        async function testAPI(endpoint) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '<div class="status">⏳ 正在测试... ' + endpoint + '</div>';
+
+            try {
+                const response = await fetch('http://192.168.0.103:3000' + endpoint);
+                const data = await response.json();
+
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `
+                    <div class="status">✅ 测试成功！状态码: ${response.status}</div>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <div class="status">❌ 测试失败: ${error.message}</div>
+                    <p>请检查：</p>
+                    <ul>
+                        <li>服务器是否正在运行</li>
+                        <li>手机和电脑是否在同一WiFi下</li>
+                        <li>Windows防火墙是否阻止了端口3000</li>
+                    </ul>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/**
+ * 全局样式
+ * src/styles/index.css
+ */
+
+/* 国潮配色变量 */
+:root {
+  --vermilion-red: #C9393B;
+  --glazed-gold: #D4A84B;
+  --ink-white: #FAFAF8;
+  --deep-ink: #1A1A1A;
+  --tibetan-blue: #2C3E50;
+  --cyan-green: #3D8B7A;
+  --light-gray: #F5F5F3;
+  --border-gold: #E8D5A3;
+}
+
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 14px;
+  color: var(--deep-ink);
+  background: var(--ink-white);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+/* Element Plus 主题覆盖 */
+.el-button--primary {
+  --el-button-bg-color: var(--vermilion-red);
+  --el-button-border-color: var(--vermilion-red);
+  --el-button-hover-bg-color: #E85A5C;
+  --el-button-hover-border-color: #E85A5C;
+}
+
+.el-menu--horizontal > .el-menu-item.is-active {
+  border-bottom-color: var(--vermilion-red);
+  color: var(--vermilion-red);
+}
+
+.el-menu--horizontal > .el-menu-item:hover,
+.el-menu--horizontal > .el-sub-menu:hover .el-sub-menu__title {
+  color: var(--vermilion-red);
+}
+
+/* 卡片样式 */
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--deep-ink);
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+/* 表格样式 */
+.el-table {
+  --el-table-border-color: var(--light-gray);
+  --el-table-header-bg-color: var(--ink-white);
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  color: var(--tibetan-blue);
+}
+
+/* 搜索区域 */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+}
+
+.search-item .label {
+  margin-right: 8px;
+  color: var(--tibetan-blue);
+  white-space: nowrap;
+}
+
+/* 操作按钮区域 */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* 图片预览 */
+.image-preview {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 1px solid var(--light-gray);
+}
+
+.image-preview:hover {
+  border-color: var(--vermilion-red);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--tibetan-blue);
+}
+
+.empty-state .el-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  color: var(--border-gold);
+}
