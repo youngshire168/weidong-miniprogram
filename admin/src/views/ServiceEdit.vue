@@ -213,7 +213,11 @@ const loadDetail = async () => {
   
   const res = await request.get(`/api/admin/services/${id}`)
   if (res.data.code === 200) {
-    Object.assign(form, res.data.data)
+    const data = res.data.data
+    if (data.categoryId && typeof data.categoryId === 'object' && data.categoryId._id) {
+      data.categoryId = data.categoryId._id
+    }
+    Object.assign(form, data)
   }
 }
 

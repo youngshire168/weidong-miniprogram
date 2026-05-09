@@ -7,6 +7,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
+const mongoose = require('mongoose');
 const Category = require('../models/Category');
 const Service = require('../models/Service');
 const Contact = require('../models/Contact');
@@ -14,6 +15,43 @@ const Admin = require('../models/Admin');
 
 // JWT密钥（生产环境应从环境变量读取）
 const JWT_SECRET = process.env.JWT_SECRET || 'weidong-tech-secret-key';
+
+// 辅助函数：规范化 ObjectId
+function normalizeObjectId(value) {
+  if (!value) return value;
+  if (typeof value === 'string') return value;
+  if (typeof value === 'object') {
+    if (value._id) return normalizeObjectId(value._id);
+    if (value.$oid) return value.$oid;
+    if (value.toString) return value.toString();
+  }
+  return value;
+}
+
+// 辅助函数：规范化请求体中的所有 ObjectId 字段
+function normalizeRequestBody(body) {
+  if (!body || typeof body !== 'object') return body;
+  const normalized = {};
+  for (const key in body) {
+    if (key === 'categoryId' || key === 'parentId' || key === '_id' || key.endsWith('Id')) {
+      normalized[key] = normalizeObjectId(body[key]);
+    } else if (Array.isArray(body[key])) {
+      normalized[key] = body[key].map(item => {
+        if (item && typeof item === 'object' && (item.categoryId || item.parentId)) {
+          return {
+            ...item,
+            categoryId: normalizeObjectId(item.categoryId),
+            parentId: normalizeObjectId(item.parentId)
+          };
+        }
+        return item;
+      });
+    } else {
+      normalized[key] = body[key];
+    }
+  }
+  return normalized;
+}
 
 // 认证中间件
 const authMiddleware = async (req, res, next) => {
@@ -111,13 +149,15 @@ router.post('/categories', authMiddleware, async (req, res) => {
 // 更新分类
 router.put('/categories/:id', authMiddleware, async (req, res) => {
   try {
+    const updateData = normalizeRequestBody(req.body);
     const category = await Category.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      updateData,
       { new: true }
     );
     res.json({ code: 200, message: '更新成功', data: category });
   } catch (error) {
+    console.error('更新分类失败:', error);
     res.json({ code: 500, message: '更新失败' });
   }
 });
@@ -191,13 +231,15 @@ router.post('/services', authMiddleware, async (req, res) => {
 // 更新业务
 router.put('/services/:id', authMiddleware, async (req, res) => {
   try {
+    const updateData = normalizeRequestBody(req.body);
     const service = await Service.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      updateData,
       { new: true }
     );
     res.json({ code: 200, message: '更新成功', data: service });
   } catch (error) {
+    console.error('更新业务失败:', error);
     res.json({ code: 500, message: '更新失败' });
   }
 });
